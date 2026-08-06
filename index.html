@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Wedding Video — Partner per le aziende del matrimonio · Torino</title>
+<meta name="description" content="Da 11 anni filmiamo matrimoni accanto a planner, location e fotografi. Referral, contenuti, white-label: quattro modi per lavorare insieme in Piemonte.">
+<meta property="og:title" content="Lucas Wedding Video — per le aziende del matrimonio">
+<meta property="og:description" content="Il partner video che fa fare bella figura a chi lo consiglia. Torino · Piemonte.">
+<meta property="og:image" content="assets/video/poster-hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FAF6F0'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%239C6B4A'%3ELW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FAF6F0; --ivory-2:#F2EBE0; --ink:#2C2420; --muted:#7A6F63;
+  --terra:#9C6B4A; --terra-deep:#7D4E38; --dark:#201A16;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:var(--serif);font-weight:400;font-size:1.15rem;line-height:1.65}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+
+.eyebrow{font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--terra)}
+h1,h2,h3{font-weight:400;line-height:1.15}
+h2{font-size:clamp(1.9rem,3.4vw,2.6rem);margin:.55em 0 .5em}
+h2 em,h1 em{font-style:italic}
+.wrap{max-width:90rem;margin:0 auto;padding:0 1.5rem}
+.col{max-width:842px}
+section{padding:clamp(4.5rem,10vw,9rem) 0}
+
+.btn{display:inline-block;font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;
+  padding:1.05rem 2.4rem;border:1px solid currentColor;transition:background .5s,color .5s,border-color .5s;background:transparent}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.btn.on-dark:hover{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
+.btn.solid{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn.solid:hover{background:var(--terra-deep);border-color:var(--terra-deep);color:#fff}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s ease,transform .85s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1.6rem 1.5rem;color:#fff}
+.wordmark{font-family:var(--serif);font-size:1.25rem;letter-spacing:.04em;text-decoration:none}
+.wordmark span{font-style:italic;color:#E8D9C8}
+header .quiet{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:3px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;padding:6rem 1.5rem}
+.hero video,.hero .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(24,17,12,.30),rgba(24,17,12,.52))}
+.hero-inner{position:relative;z-index:2;max-width:60rem}
+.hero .eyebrow{color:#E8D9C8}
+.hero h1{font-size:clamp(2.3rem,6vw,4.4rem);letter-spacing:.02em;margin:1.1rem 0 0;text-transform:uppercase}
+.hero h1 .kicker{display:block;text-transform:none;font-style:italic;font-size:clamp(1.35rem,2.6vw,2.1rem);letter-spacing:.01em;margin-top:.45rem;color:#EFE4D6}
+.hero p.lead{font-size:clamp(1.1rem,1.8vw,1.35rem);max-width:46rem;margin:1.6rem auto 2.4rem;color:#F2EAE0}
+.scroll-cue{position:absolute;bottom:2.2rem;left:50%;z-index:2;width:1px;height:64px;background:rgba(255,255,255,.55);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:top;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* numeri */
+.stats{border-bottom:1px solid rgba(44,36,32,.14);border-top:1px solid rgba(44,36,32,.14);padding:3.2rem 0}
+.stats .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2rem;text-align:center}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.5vw,3.4rem);color:var(--terra-deep);line-height:1}
+.stat span{font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-top:.7rem}
+
+/* chi siamo */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.about figure{position:relative}
+.about figure img{width:100%;height:auto}
+.about figure::after{content:"";position:absolute;top:1.4rem;left:1.4rem;right:-1.4rem;bottom:-1.4rem;border:1px solid var(--terra);z-index:-1}
+.sepwords{margin-top:clamp(3rem,7vw,5.5rem);text-align:center;font-family:var(--sans);font-weight:300;font-size:clamp(.72rem,1.4vw,.95rem);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+
+/* offerte */
+.offers{background:var(--ivory-2)}
+.offer{display:grid;grid-template-columns:minmax(70px,120px) minmax(0,1fr);gap:1.5rem 2.5rem;padding:2.8rem 0;border-top:1px solid rgba(44,36,32,.14);align-items:start}
+.offer:last-of-type{border-bottom:1px solid rgba(44,36,32,.14)}
+.offer .num{font-family:var(--serif);font-style:italic;font-size:clamp(2.2rem,4vw,3.2rem);color:var(--terra);line-height:1}
+.offer h3{font-size:clamp(1.45rem,2.4vw,1.9rem);margin-bottom:.4rem}
+.offer p{max-width:44rem;color:#4A4038}
+
+/* dark band */
+.band{position:relative;background:var(--dark) url('assets/img/band-dark.webp') center/cover no-repeat;color:#fff;text-align:center;padding:clamp(6rem,14vw,11rem) 1.5rem}
+@media (hover:hover) and (min-width:900px){.band{background-attachment:fixed}}
+.band::before{content:"";position:absolute;inset:0;background:rgba(24,17,12,.55)}
+.band blockquote{position:relative;font-style:italic;font-size:clamp(1.7rem,3.4vw,2.6rem);max-width:52rem;margin:0 auto;line-height:1.35}
+.band cite{display:block;font-style:normal;font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-top:1.6rem;color:#D9CBBB}
+
+/* portfolio */
+.films{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:2rem;margin:2.5rem 0 1rem}
+.film{position:relative;cursor:pointer}
+.film video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.film .cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:rgba(24,17,12,.25);transition:background .4s;color:#fff}
+.film .cover:hover{background:rgba(24,17,12,.45)}
+.film .play{width:74px;height:74px;border:1px solid rgba(255,255,255,.85);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .4s}
+.film .cover:hover .play{transform:scale(1.08)}
+.film .play::after{content:"";display:block;width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.film figcaption{font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#F2EAE0;text-align:center}
+.grid{columns:3 300px;column-gap:1.1rem;margin-top:2.5rem}
+.grid a{display:block;margin-bottom:1.1rem;overflow:hidden}
+.grid img{width:100%;height:auto;transition:transform 1.4s ease}
+.grid a:hover img{transform:scale(1.045)}
+
+/* recensioni */
+.reviews{text-align:center}
+.bigquote{font-style:italic;font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.4;max-width:56rem;margin:2.2rem auto 0}
+.bigquote::before{content:"“";display:block;font-size:4.5rem;line-height:.6;color:var(--terra);margin-bottom:1.2rem}
+.reviews cite{display:block;font-style:normal;font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:1.6rem}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2.5rem;max-width:70rem;margin:4rem auto 0;text-align:center}
+.minis blockquote{font-style:italic;font-size:1.15rem;line-height:1.5}
+.minis cite{display:block;font-style:normal;font-family:var(--sans);font-weight:300;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.9rem}
+.trust{margin-top:4rem;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.trust .line{font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stars{color:var(--terra);letter-spacing:.3em;font-size:1.1rem}
+
+/* come funziona */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:2.5rem;margin-top:3rem}
+.step .num{font-family:var(--serif);font-style:italic;font-size:2.4rem;color:var(--terra);line-height:1}
+.step h3{font-size:1.5rem;margin:.8rem 0 .35rem}
+.step p{color:#4A4038;font-size:1.05rem}
+
+/* cta finale */
+.final{background:var(--dark);color:var(--ivory);text-align:center}
+.final h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+.final .tel{font-family:var(--sans);font-weight:300;font-size:13px;letter-spacing:.18em;margin-top:1.8rem;color:#D9CBBB}
+.final .tel a{text-decoration:none}
+
+footer{background:var(--dark);color:#A69884;padding:2.5rem 1.5rem 3rem;border-top:1px solid rgba(255,255,255,.08)}
+@media (max-width:900px){footer{padding-bottom:6.5rem}}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between}
+footer p{font-family:var(--sans);font-weight:300;font-size:12px;letter-spacing:.06em;line-height:1.8}
+footer img{filter:grayscale(1) brightness(1.6);opacity:.75}
+
+/* sticky mobile cta */
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--terra);color:#fff;text-align:center;padding:1rem;transform:translateY(110%);transition:transform .45s ease}
+.sticky-cta.show{transform:none}
+.sticky-cta a{font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;display:block}
+@media (min-width:900px){.sticky-cta{display:none}}
+
+@media (max-width:860px){
+  .about .wrap{grid-template-columns:1fr}
+  .about figure{margin-bottom:1rem}
+  header .quiet{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="wordmark" href="#">Lucas <span>Wedding Video</span></a>
+  <a class="quiet" href="https://wa.me/393520727252?text=Ciao%20Lucas%2C%20vi%20scrivo%20dalla%20pagina%20partner%3A%20rappresento%20un%27attivit%C3%A0%20del%20settore%20wedding%20e%20vorrei%20parlarne.">Scrivici su WhatsApp</a>
+</header>
+
+<div class="hero">
+  <video autoplay muted loop playsinline poster="assets/video/poster-hero.webp" aria-hidden="true">
+    <source src="assets/video/hero-loop.webm" type="video/webm">
+    <source src="assets/video/hero-loop.mp4" type="video/mp4">
+  </video>
+  <div class="hero-inner">
+    <p class="eyebrow">Lucas Wedding Video · Torino — per le aziende del matrimonio</p>
+    <h1>Il partner video<br>che fa fare <em>bella figura</em>
+      <span class="kicker">a chi lo consiglia</span></h1>
+    <p class="lead">Da 11 anni filmiamo matrimoni accanto a planner, location e fotografi. Ora portiamo in Piemonte un modo di collaborare che conviene a entrambi.</p>
+    <a class="btn on-dark" style="color:#fff" href="https://wa.me/393520727252?text=Ciao%20Lucas%2C%20vi%20scrivo%20dalla%20pagina%20partner%3A%20rappresento%20un%27attivit%C3%A0%20del%20settore%20wedding%20e%20vorrei%20parlarne.">Parliamone su WhatsApp</a>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</div>
+
+<div class="stats">
+  <div class="wrap row">
+    <div class="stat reveal"><b>5.0</b><span>su matrimonio.com · 16 recensioni</span></div>
+    <div class="stat reveal"><b>100%</b><span>delle coppie ci consiglia</span></div>
+    <div class="stat reveal"><b>11</b><span>anni di matrimoni</span></div>
+    <div class="stat reveal"><b>25+</b><span>coppie da matrimonio.com</span></div>
+  </div>
+</div>
+
+<section class="about">
+  <div class="wrap">
+    <figure class="reveal">
+      <img src="assets/img/p05-800.webp" srcset="assets/img/p05-800.webp 800w, assets/img/p05-1600.webp 1600w" sizes="(max-width:860px) 92vw, 44vw" alt="Sposa sorridente con bouquet tra le bolle di sapone" loading="lazy">
+    </figure>
+    <div class="reveal">
+      <p class="eyebrow">Chi siamo</p>
+      <h2>Undici anni accanto<br>a chi <em>il matrimonio</em> lo costruisce</h2>
+      <p>Siamo Lucas Cavalcanti Raineri e Samuele Murialdo. Per undici anni abbiamo filmato matrimoni fianco a fianco con i fotografi della Lombardia: stesso ritmo, zero intralci, consegne rapide. Le coppie lo scrivono nelle recensioni — «hanno lavorato in simbiosi come se si conoscessero».</p>
+      <p style="margin-top:1rem">Oggi la nostra base è Torino e stiamo costruendo in Piemonte la stessa rete di collaborazioni. Questa pagina esiste per una sola ragione: <em>lavorare con te.</em></p>
+    </div>
+  </div>
+  <p class="sepwords reveal">Wedding planner — Location — Fioristi — Catering — Atelier</p>
+</section>
+
+<section class="offers">
+  <div class="wrap">
+    <p class="eyebrow reveal">Cosa proponiamo</p>
+    <h2 class="reveal">Quattro modi per <em>lavorare insieme</em></h2>
+    <div style="margin-top:2.5rem">
+      <div class="offer reveal">
+        <div class="num">01</div>
+        <div><h3>Referral reciproco</h3>
+        <p>Tu ci presenti ai tuoi sposi, noi portiamo il tuo nome ai nostri. Uno scambio semplice, alla pari, che riempie il calendario a entrambi.</p></div>
+      </div>
+      <div class="offer reveal">
+        <div class="num">02</div>
+        <div><h3>Contenuti per la tua attività</h3>
+        <p>Video e foto professionali della tua location, dei tuoi allestimenti, dei tuoi piatti: materiale pronto per social, sito e fiere di settore.</p></div>
+      </div>
+      <div class="offer reveal">
+        <div class="num">03</div>
+        <div><h3>White-label</h3>
+        <p>Giriamo e montiamo noi, la firma è tua. Il tuo pacchetto sposi si allarga di un servizio video completo senza assumere nessuno.</p></div>
+      </div>
+      <div class="offer reveal">
+        <div class="num">04</div>
+        <div><h3>Dentro i tuoi pacchetti</h3>
+        <p>Entriamo come fornitore video nelle proposte che fai agli sposi, a condizioni riservate ai partner. Tu vendi un pacchetto più forte, noi giriamo.</p></div>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:3rem;text-align:center">
+      <a class="btn" href="https://wa.me/393520727252?text=Ciao%20Lucas%2C%20vi%20scrivo%20dalla%20pagina%20partner%3A%20rappresento%20un%27attivit%C3%A0%20del%20settore%20wedding%20e%20vorrei%20parlarne.">Scrivici, si parte da un messaggio</a>
+    </div>
+  </div>
+</section>
+
+<div class="band">
+  <blockquote>«Sembra un film. Hai saputo catturare perfettamente tutti i momenti più emozionanti.»
+    <cite>Chiara — sposa, giugno 2023</cite>
+  </blockquote>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">Portfolio</p>
+    <h2 class="reveal">Il lavoro <em>parla per noi</em></h2>
+    <div class="films">
+      <figure class="film reveal">
+        <video preload="none" poster="assets/video/poster-showreel.webp" playsinline src="assets/video/showreel.mp4"></video>
+        <div class="cover"><div class="play"></div><figcaption>Showreel — 3 min</figcaption></div>
+      </figure>
+      <figure class="film reveal">
+        <video preload="none" poster="assets/video/poster-alice.webp" playsinline src="assets/video/alice-e-igor.mp4"></video>
+        <div class="cover"><div class="play"></div><figcaption>Alice e Igor — il film</figcaption></div>
+      </figure>
+    </div>
+    <div class="grid reveal">
+      <a href="assets/img/p01-1600.webp"><img src="assets/img/p01-800.webp" alt="Sposa con velo sotto la cupola affrescata" loading="lazy"></a>
+      <a href="assets/img/p02-1600.webp"><img src="assets/img/p02-800.webp" alt="Sposa davanti alla porta verde di una casa gialla" loading="lazy"></a>
+      <a href="assets/img/p03-1600.webp"><img src="assets/img/p03-800.webp" alt="Sposa in verticale con abito bianco" loading="lazy"></a>
+      <a href="assets/img/p04-1600.webp"><img src="assets/img/p04-800.webp" alt="Abbraccio commosso durante il ricevimento" loading="lazy"></a>
+      <a href="assets/img/p06-1600.webp"><img src="assets/img/p06-800.webp" alt="Sposi in chiesa barocca con velo" loading="lazy"></a>
+      <a href="assets/img/p07-1600.webp"><img src="assets/img/p07-800.webp" alt="Sposi all'aperto" loading="lazy"></a>
+      <a href="assets/img/p08-1600.webp"><img src="assets/img/p08-800.webp" alt="Ritratto verticale della sposa" loading="lazy"></a>
+      <a href="assets/img/p09-1600.webp"><img src="assets/img/p09-800.webp" alt="Momento della cerimonia" loading="lazy"></a>
+      <a href="assets/img/p10-1600.webp"><img src="assets/img/p10-800.webp" alt="Dettaglio del ricevimento" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" style="background:var(--ivory-2)">
+  <div class="wrap">
+    <p class="eyebrow reveal">Le recensioni</p>
+    <blockquote class="bigquote reveal">Per niente invasivo. Ha creato subito un ottimo feeling con il fotografo: hanno lavorato in simbiosi come se si conoscessero.
+      <cite>Paolo — sposo, dicembre 2024</cite>
+    </blockquote>
+    <div class="minis">
+      <blockquote class="reveal">«Abbiamo scoperto Lucas tramite il nostro fotografo.»<cite>Marta — 2022</cite></blockquote>
+      <blockquote class="reveal">«Veloce nella consegna, qualità che ci ha lasciati impressionati.»<cite>Kennedy — 2022</cite></blockquote>
+      <blockquote class="reveal">«Arriva in punta di piedi e nel frattempo crea un capolavoro.»<cite>Valeria — 2024</cite></blockquote>
+    </div>
+    <div class="trust reveal">
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <p class="line">5.0 su 5 · 16 recensioni · consigliato dal 100% delle coppie</p>
+      <a rel="nofollow" href="https://www.matrimonio.com/video-matrimonio/lucas-wedding-video--e303017" title="Matrimonio.com"><img alt="Matrimonio.com — impresa collaboratrice" src="https://www.matrimonio.com/images/sellos/logo-impresa-collaboratrice--gg303017.png" style="border-width:0" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">Come funziona</p>
+    <h2 class="reveal">Si parte da <em>un messaggio</em></h2>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Scrivici</h3><p>Un messaggio su WhatsApp basta. Dicci chi sei e di che cosa ti occupi.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Ci conosciamo</h3><p>Una chiamata di 15 minuti per capire se e come ha senso collaborare.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Si parte</h3><p>Primo progetto insieme, senza vincoli: ci giudichi sul risultato.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap col" style="margin:0 auto">
+    <p class="eyebrow reveal" style="color:#D9CBBB">Lucas Wedding Video · Torino</p>
+    <h2 class="reveal">Il prossimo matrimonio<br><em>raccontiamolo insieme</em></h2>
+    <div class="reveal" style="margin-top:2rem">
+      <a class="btn on-dark" style="color:var(--ivory)" href="https://wa.me/393520727252?text=Ciao%20Lucas%2C%20vi%20scrivo%20dalla%20pagina%20partner%3A%20rappresento%20un%27attivit%C3%A0%20del%20settore%20wedding%20e%20vorrei%20parlarne.">Parliamone su WhatsApp</a>
+      <p class="tel">oppure chiamaci — <a href="tel:+393520727252">+39 352 072 7252</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Lucas Wedding Video — Lucas Cavalcanti Raineri &amp; Samuele Murialdo<br>Corso Principe Oddone, Torino · Piemonte</p>
+    <a rel="nofollow" href="https://www.matrimonio.com/video-matrimonio/lucas-wedding-video--e303017" title="Matrimonio.com"><img alt="Matrimonio.com" src="https://www.matrimonio.com/images/sellos/logo-impresa-collaboratrice--gg303017.png" style="border-width:0" loading="lazy"></a>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta">
+  <a href="https://wa.me/393520727252?text=Ciao%20Lucas%2C%20vi%20scrivo%20dalla%20pagina%20partner%3A%20rappresento%20un%27attivit%C3%A0%20del%20settore%20wedding%20e%20vorrei%20parlarne.">Parliamone su WhatsApp</a>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.querySelectorAll('.film').forEach(f=>{
+  const v=f.querySelector('video'),c=f.querySelector('.cover');
+  c.addEventListener('click',()=>{c.style.display='none';v.setAttribute('controls','');v.play()});
+  v.addEventListener('pause',()=>{if(v.currentTime===0)c.style.display='flex'});
+});
+
+const hero=document.querySelector('.hero'),cta=document.getElementById('stickyCta');
+new IntersectionObserver(es=>es.forEach(e=>cta.classList.toggle('show',!e.isIntersecting)),{threshold:0}).observe(hero);
+</script>
+</body>
+</html>
