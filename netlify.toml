@@ -1,0 +1,5 @@
+# Sito statico puro: nessuna compilazione, si pubblica la cartella com'e'.
+# Sta scritto qui invece che nel pannello di Netlify perche' cosi' la
+# configurazione viaggia col repository e non si perde.
+[build]
+  publish = "."
