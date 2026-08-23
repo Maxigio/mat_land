@@ -25,6 +25,16 @@ Sono vincoli del proprietario, non gusti: chi tocca il CSS li rispetti.
 - **Da 320px a 4K** senza scroll orizzontale. Le griglie usano tutte
   `minmax(min(100%, Xrem), 1fr)`: senza il `min()` la colonna pretende `Xrem` anche quando lo
   schermo è più stretto, e sfonda.
+- **I corpi del testo si scrivono in `rem`, mai in `px`.** Tutta la scala della pagina pende da
+  `html { font-size }`, che cresce a 1920, 2560 e 3520px: un solo `font-size` in px resta
+  piantato a quella misura e su un 4K diventa illeggibile. I filetti da 1px, i bordi e i raggi
+  restano in px, che è giusto: quelli non devono crescere.
+- **Sopra i 1900px non si allarga la colonna, si ingrandisce tutto.** Un paragrafo largo 2000px
+  non si legge; `82rem` si legge uguale a qualsiasi scala. Le soglie sono in `rem` e il browser
+  le valuta sempre a 16px, quindi non si rincorrono con la base che stanno cambiando.
+- **Le correzioni in coda al foglio stanno lì per un motivo.** L'ultimo blocco (`iPhone SE`,
+  `pointer: coarse`) riscrive regole scritte più sopra e ha la stessa specificità: spostarlo
+  prima lo disattiva silenziosamente. È già successo una volta.
 - **Niente codice morto.** Se una classe non compare in nessuna delle due pagine, si cancella.
 - I numeri (contatori, date, prezzi) usano il **sans con cifre tabulari**, mai il serif del
   corpo: quel serif ha cifre da testo, con le code sotto la riga, e in un contatore sembrano un
