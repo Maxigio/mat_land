@@ -90,6 +90,9 @@ section { padding: clamp(4rem, 10vw, 8.5rem) 0; }
   transition: background 0.35s, border-color 0.35s, color 0.35s;
 }
 .btn:hover, .btn:focus-visible { background: var(--terra-deep); border-color: var(--terra-deep); }
+/* Il bottone che copia e' un <button> vero e non un collegamento finto: senza
+   queste tre righe eredita il carattere del sistema e sballa. */
+button.btn { border-radius: 0; cursor: pointer; }
 
 .btn-ghost {
   display: inline-block;
@@ -131,7 +134,13 @@ header {
   padding: 1.4rem 1.25rem; color: #fff;
 }
 .wordmark { font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0.04em; text-decoration: none; }
-.wordmark span { font-style: italic; color: #e8d9c8; }
+/* Nei file dei testi il corsivo si scrive con gli asterischi e diventa <em>: e'
+   quello lo stile del marchio, non il tag esterno che porta la chiave. */
+.wordmark em { font-style: italic; color: #e8d9c8; }
+/* La parola che gira. Nessuno scale, come da regola: cambia solo l'opacita'.
+   inline-block perche' la dissolvenza non tocchi la riga di testo attorno. */
+.gira { display: inline-block; transition: opacity 0.38s ease; }
+@media (prefers-reduced-motion: reduce) { .gira { transition: none; } }
 .switch {
   font-family: var(--sans); font-size: 0.6875rem; letter-spacing: 0.18em; text-transform: uppercase;
   text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.45); padding-bottom: 3px;
@@ -162,7 +171,6 @@ header {
   font-size: clamp(1.25rem, 2.6vw, 2rem); letter-spacing: 0.01em; margin-top: 0.4rem; color: #efe4d6;
 }
 .hero p.lead { font-size: clamp(1.05rem, 1.8vw, 1.3rem); max-width: 40rem; margin: 1.5rem auto 2.2rem; color: #f2eae0; }
-.hero .sotto { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: #d9cbbb; margin-top: 1.5rem; }
 
 /* numeri --------------------------------------------------------------------
    Il serif del corpo ha cifre da testo, minuscole e con le code sotto la riga:
@@ -194,14 +202,6 @@ header {
   content: ""; position: absolute; top: 1.2rem; left: 1.2rem; right: -1.2rem; bottom: -1.2rem;
   border: 1px solid var(--terra); z-index: -1;
 }
-/* Sta fuori da .wrap, quindi il padding laterale se lo deve mettere da solo: senza,
-   su 320px le parole toccano il bordo dello schermo. */
-.sepwords {
-  margin-top: clamp(2.5rem, 7vw, 5rem); padding: 0 1.25rem; text-align: center;
-  font-family: var(--sans); font-weight: 300;
-  font-size: clamp(0.7rem, 1.4vw, 0.9rem); letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted);
-}
-
 /* servizi (schede) ----------------------------------------------------------
    Il minmax parte da min(100%, 19rem): senza il min(), su 320px la colonna
    pretende 19rem e sfonda il viewport. */
@@ -220,21 +220,38 @@ header {
 }
 .nota-prezzi { margin-top: 2rem; color: var(--muted); font-size: 1.02rem; max-width: 46rem; }
 
-/* come funziona (percorso a tappe) ------------------------------------------
-   Non tre passi generici ma le date vere: e' la cosa che le coppie chiedono e
-   che quasi nessuno mette per iscritto. */
-.tappe { margin-top: 2.5rem; border-top: 1px solid var(--linea); }
-.tappa {
-  display: grid; grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr);
-  gap: 0.5rem 2rem; padding: 1.9rem 0; border-bottom: 1px solid var(--linea); align-items: baseline;
+/* come lavoriamo — le fasce -------------------------------------------------
+   Non una cronologia con pallini e linee ma quattro stanze da attraversare:
+   ogni momento prende tutta la larghezza dello schermo e ha il suo fondo, cosi'
+   scorrendo si passa da una all'altra invece di leggere un elenco.
+
+   Il tempo e' scritto grosso a sinistra perche' e' la cosa che si ricorda, e la
+   fascia delle 72 ore e' l'unica scura: e' li' che sta l'argomento. */
+/* Il filetto in fondo serve perche' l'ultima fascia e' chiara come la sezione
+   che la segue: senza, le due si fondono e la sequenza si perde. */
+.lavoro { padding-bottom: 0; border-bottom: 1px solid var(--linea); }
+.fascia { padding: clamp(2.8rem, 6vw, 5rem) 0; }
+.fascia .wrap {
+  display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  gap: clamp(0.8rem, 4vw, 3.5rem); align-items: baseline;
 }
-.tappa .quando {
-  font-family: var(--sans); font-weight: 500; font-variant-numeric: tabular-nums lining-nums;
-  font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra-deep);
+.fascia .quando {
+  font-family: var(--sans); font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: clamp(2.2rem, 5.5vw, 4rem); line-height: 0.95; letter-spacing: -0.02em;
+  color: var(--terra-deep);
 }
-.tappa h3 { font-size: clamp(1.25rem, 2.2vw, 1.6rem); margin-bottom: 0.3rem; }
-.tappa p { color: var(--ink-soft); max-width: 42rem; }
-@media (max-width: 40rem) { .tappa { grid-template-columns: minmax(0, 1fr); } }
+.fascia h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); margin: 0 0 0.4rem; }
+.fascia p { color: var(--ink-soft); max-width: 40rem; }
+.fascia-chiara { background: var(--ivory-2); }
+/* Terra scura e non terracotta piena: sull'avorio la terracotta non arriva al
+   contrasto che serve a un testo piccolo. */
+.fascia-scura { background: var(--terra-deep); color: var(--ivory); }
+.fascia-scura .quando { color: #f0e2d2; }
+.fascia-scura p { color: #ecdfd2; }
+@media (max-width: 44rem) {
+  .fascia .wrap { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+}
 
 /* portfolio ----------------------------------------------------------------- */
 .films { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; margin: 2.5rem 0 1rem; }
@@ -262,18 +279,11 @@ header {
 .grid img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .grid a { display: block; overflow: hidden; }
 
-/* recensioni ---------------------------------------------------------------- */
+/* recensioni ----------------------------------------------------------------
+   Qui dentro c'e' solo il widget ufficiale di matrimonio.com, che si disegna da
+   solo: tipografia e colori sono loro. Noi mettiamo il fondo e lo spazio. */
 .reviews { background: var(--ivory-2); }
-.bigquote { font-style: italic; font-size: clamp(1.4rem, 2.8vw, 2.1rem); max-width: 48rem; line-height: 1.35; margin: 1rem 0 2.5rem; }
-.bigquote cite, .minis cite {
-  display: block; font-style: normal; font-family: var(--sans); font-weight: 300; font-size: 0.75rem;
-  letter-spacing: 0.2em; text-transform: uppercase; margin-top: 1.2rem; color: var(--muted);
-}
-.minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
-.minis blockquote { font-style: italic; color: var(--ink-soft); }
-.trust { margin-top: 3rem; text-align: center; }
-.trust .stars { color: var(--terra); letter-spacing: 0.25em; font-size: 1.2rem; }
-.trust .line { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0.6rem 0 1.4rem; }
+.trust { text-align: center; }
 .trust img { margin: 0 auto; }
 
 /* chiusura e piede ---------------------------------------------------------- */
@@ -330,6 +340,18 @@ footer .alt { font-family: var(--sans); font-size: 0.6875rem; letter-spacing: 0.
    Nessun modulo inviato e nessun prezzo scritto: la pagina compone il testo di
    un messaggio WhatsApp, e l'immagine eventualmente caricata non lascia mai il
    browser. */
+
+/* La fotografia dietro all'apertura sta al 12%: si sente che c'e' senza toccare
+   il contrasto del testo. Ogni pagina sceglie la sua con una classe. */
+.wiz { position: relative; }
+.wiz::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background-image: var(--sfondo, none); background-size: cover; background-position: center;
+  opacity: 0.12; pointer-events: none;
+}
+.wiz > .wrap { position: relative; z-index: 1; }
+.sfondo-colori { --sfondo: url("img/p02-1600.webp"); }
+.sfondo-riprese { --sfondo: url("img/p09-1600.webp"); }
 
 .wiz {
   background: var(--verde-notte); color: var(--ivory);
@@ -604,4 +626,99 @@ footer .alt { font-family: var(--sans); font-size: 0.6875rem; letter-spacing: 0.
   .indietro { padding: 0.85rem 0; }
   footer .alt { padding-top: 0.7rem; }
   .piu summary { padding-top: 1.3rem; padding-bottom: 1.3rem; }
+}
+
+/* ===========================================================================
+   reel.html — il percorso per i fornitori
+   ---------------------------------------------------------------------------
+   Stessa meccanica di moodboard.html: tre domande dentro l'apertura, e a fianco
+   una cosa che si compone mentre si sceglie. Cambia il fondo, bruno invece che
+   verde, perche' le due pagine parlano a due pubblici diversi e non devono
+   sembrare la stessa. */
+.wiz-bruno { background: var(--dark); }
+@media (max-width: 62rem) { .wiz-bruno .lista { background: var(--dark); } }
+
+/* il confronto prima/dopo ---------------------------------------------------
+   Due video sovrapposti, quello finito ritagliato da un cursore. Il cursore e'
+   un input range vero: si prende col dito, si muove con le frecce, e chi non
+   vede lo trova col tab. Se i file mancano il blocco si toglie da solo. */
+.confronto {
+  position: relative; aspect-ratio: 9 / 16; max-width: 15rem; width: 100%;
+  overflow: hidden; background: #000; --taglio: 50%;
+}
+.confronto video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.confronto .dopo { clip-path: inset(0 0 0 var(--taglio)); }
+.confronto input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  position: absolute; inset: auto 0 0 0; width: 100%; height: 100%;
+  background: transparent; margin: 0; cursor: ew-resize;
+}
+.confronto input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 2px; height: 100vh;
+  background: var(--ivory); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.confronto input[type="range"]::-moz-range-thumb {
+  border: 0; border-radius: 0; width: 2px; height: 100vh;
+  background: var(--ivory); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.confronto input[type="range"]:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+.confronto .etichetta {
+  position: absolute; top: 0.6rem; z-index: 2; pointer-events: none;
+  font-family: var(--sans); font-size: 0.625rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ivory); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+.confronto .sx { left: 0.7rem; }
+.confronto .dx { right: 0.7rem; }
+
+/* la lista che si compone --------------------------------------------------- */
+.lista { display: grid; gap: 0.9rem; align-content: start; }
+.lista .titolo {
+  font-family: var(--sans); font-size: 0.625rem; letter-spacing: 0.22em;
+  text-transform: uppercase; color: #7a6b5c;
+}
+.lista .chi { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 1.8rem); margin: 0; }
+.lista ul { list-style: none; display: grid; gap: 0.8rem; }
+.lista li {
+  display: grid; grid-template-columns: 0.9rem minmax(0, 1fr);
+  gap: 0.6rem; font-size: 0.95rem; line-height: 1.5; color: #e4dbd0;
+}
+/* Trattino e non numero: quello che torna indietro non ha un ordine. */
+.lista li::before { content: "—"; color: var(--terra); font-size: 0.75rem; padding-top: 0.28rem; }
+.lista .nota {
+  font-family: var(--sans); font-size: 0.6875rem; line-height: 1.7; letter-spacing: 0.06em;
+  color: #9a8b7a; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 0.7rem; margin: 0.2rem 0 0;
+}
+.lista .nota b { font-weight: 500; color: #e8d9c8; }
+
+/* il posto libero e la riga del contingente ---------------------------------- */
+/* Sul telefono la lista va sopra alle scelte, come la moodboard: e' la cosa che
+   si compone, e sotto ai passi non la vedrebbe nessuno. Il confronto si stringe
+   e si mette di fianco al titolo, la lista corre larga sotto. */
+@media (max-width: 62rem) {
+  .lista {
+    order: -1; grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: start; gap: 0.6rem 1rem;
+  }
+  .confronto { grid-row: span 2; max-width: none; }
+  .lista ol, .lista .nota { grid-column: 1 / -1; }
+}
+
+/* la proposta di punta dentro i servizi --------------------------------------
+   Una fascia sola, scura, a tutta larghezza: sta sopra alle schede perche' non
+   e' una delle quattro cose, e' quella da cui si comincia. */
+.punta { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.punta .wrap { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: clamp(0.8rem, 3vw, 3rem); align-items: baseline; }
+.punta .quando {
+  font-family: var(--sans); font-weight: 500; font-variant-numeric: tabular-nums lining-nums;
+  font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 0.95; letter-spacing: -0.02em; color: #f0e2d2;
+}
+.punta h3 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); margin: 0 0 0.4rem; }
+.punta p { color: #ecdfd2; max-width: 40rem; margin-bottom: 1.6rem; }
+.punta .btn { background: var(--ivory); border-color: var(--ivory); color: var(--ink); }
+.punta .btn:hover, .punta .btn:focus-visible { background: #fff; border-color: #fff; color: var(--ink); }
+@media (max-width: 44rem) { .punta .wrap { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; } }
+
+.contingente {
+  font-family: var(--sans); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #7f7266; margin: 0;
 }

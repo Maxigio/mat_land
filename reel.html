@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Girate col telefono, li finiamo noi — Lucas Wedding Video</title>
+<meta name="description" content="Voi girate col telefono, noi vi restituiamo il video montato e sottotitolato entro 48 ore. Gratis per chi lavora nel wedding fra Piemonte e Lombardia.">
+<meta property="og:title" content="Girate col telefono. Li finiamo noi.">
+<meta property="og:description" content="Il vostro grezzo torna montato e sottotitolato in 48 ore. Per fioristi, location, planner, celebranti e musicisti.">
+<meta property="og:image" content="assets/video/poster-hero.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FAF6F0'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-style='italic' text-anchor='middle' fill='%239C6B4A'%3ELW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-testi="testi-reel.md">
+
+<header>
+  <a class="wordmark" href="index.html" aria-label="Lucas Wedding Video"><span data-testo="testata.marchio">Lucas <em>Wedding</em></span> <em class="gira" aria-hidden="true">Video</em></a>
+  <a class="switch" href="index.html">← Torna al sito</a>
+</header>
+
+<div class="wiz wiz-bruno sfondo-riprese" id="reel">
+  <div class="wrap wiz-inner">
+
+    <div class="wiz-col">
+      <div class="wiz-top">
+        <p class="eyebrow" data-testo="occhiello">Gratis per chi lavora con noi</p>
+        <a class="qa-apri" href="#domande" data-testo="domande.apri">Domande frequenti</a>
+      </div>
+      <h1 data-testo="titolo">Girate col telefono.<br><em>Li finiamo noi.</em></h1>
+      <p class="aiuto" data-testo="sottotitolo">Pronti in 48 ore</p>
+
+      <ol class="tacche">
+        <li><button type="button" data-vai="0"><i aria-hidden="true"></i><span data-testo="tacca.chi">Chi siete</span></button></li>
+        <li><button type="button" data-vai="1"><i aria-hidden="true"></i><span data-testo="tacca.materiale">Che materiale</span></button></li>
+        <li><button type="button" data-vai="2"><i aria-hidden="true"></i><span data-testo="tacca.come">Come mandarlo</span></button></li>
+      </ol>
+
+      <div class="passo-wiz">
+        <h2 data-testo="chi.titolo">Di cosa vi occupate?</h2>
+        <p class="aiuto" data-testo="chi.sotto">Scrivetelo, oppure sceglietelo dall'elenco: ci sono tutte le categorie di Matrimonio.com.</p>
+        <label class="libero"><span data-testo="chi.campo">La vostra categoria</span>
+          <input id="mestiere" type="text" autocomplete="off" list="catalogo" data-testo="chi.campo-esempio" data-testo-attr="placeholder" placeholder="Fioristi, celebranti, catering…">
+        </label>
+        <datalist id="catalogo"></datalist>
+      </div>
+
+      <div class="passo-wiz" data-gruppo="materiale" hidden>
+        <h2 data-testo="materiale.titolo">Che materiale avete?</h2>
+        <p class="aiuto" data-testo="materiale.sotto">Anche più di uno. Serve a dirvi cosa ne tiriamo fuori.</p>
+        <div class="scelte">
+          <button class="scelta" type="button" aria-pressed="false" data-ritorno="uno" data-testo="materiale.uno">Qualcuno che parla</button>
+          <button class="scelta" type="button" aria-pressed="false" data-ritorno="due" data-testo="materiale.due">Il lavoro mentre si fa</button>
+          <button class="scelta" type="button" aria-pressed="false" data-ritorno="tre" data-testo="materiale.tre">Un evento ripreso</button>
+          <button class="scelta" type="button" aria-pressed="false" data-ritorno="quattro" data-testo="materiale.quattro">Roba ferma sul telefono</button>
+        </div>
+      </div>
+
+      <div class="passo-wiz" hidden>
+        <h2 data-testo="come.titolo">Come ce lo mandate</h2>
+        <p class="aiuto" data-testo="come.uno">Rispondete al nostro messaggio e allegate il video **come documento**, non come video: WhatsApp comprime i video, come documento arriva intero.</p>
+        <p class="aiuto" data-testo="come.due">Telefono appoggiato e non in mano, luce che vi arriva in faccia, e state vicini quando parlate.</p>
+        <p class="aiuto" data-testo="come.tre">In 48 ore ve lo rimandiamo montato e sottotitolato. Se il grezzo non regge ve lo diciamo e lo rifate: meglio dirvelo noi che vederlo online!</p>
+      </div>
+
+      <div class="wiz-nav">
+        <button class="btn" id="avanti" type="button">Avanti</button>
+        <button class="indietro" id="indietro" type="button" hidden data-testo="nav.indietro">← Indietro</button>
+        <p class="contingente" data-testo="contingente">Quest'inverno seguiamo 15 attività · aggiornato il 24 agosto</p>
+      </div>
+    </div>
+
+    <aside class="lista">
+      <div class="confronto" id="confronto" hidden>
+        <video class="prima" muted loop playsinline preload="metadata" src="assets/video/reel-prima.mp4" aria-hidden="true"></video>
+        <video class="dopo" muted loop playsinline preload="metadata" src="assets/video/reel-dopo.mp4" aria-hidden="true"></video>
+        <span class="etichetta sx" data-testo="confronto.prima">Come l'avete girato</span>
+        <span class="etichetta dx" data-testo="confronto.dopo">Come ve lo ridiamo</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Confronta il video grezzo con quello finito">
+      </div>
+      <p class="titolo" data-testo="lista.titolo">Cosa vi torna indietro</p>
+      <p class="chi" id="chi-scelto" data-testo="lista.senza-categoria">Dite di cosa vi occupate</p>
+      <ul id="ritorni"></ul>
+      <p class="nota" id="nota-lista"></p>
+    </aside>
+
+  </div>
+</div>
+
+<section id="domande">
+  <div class="wrap col">
+    <details class="piu">
+      <summary data-testo="domande.uno.domanda">Perché è gratis</summary>
+      <div class="dentro"><p data-testo="domande.uno.risposta">Perché d'inverno abbiamo tempo e perché è il modo in cui ci conosciamo.</p></div>
+    </details>
+    <details class="piu">
+      <summary data-testo="domande.due.domanda">Quanti ne fate a testa</summary>
+      <div class="dentro"><p data-testo="domande.due.risposta">Quelli che riuscite a girare, entro il buon senso.</p></div>
+    </details>
+    <details class="piu">
+      <summary data-testo="domande.tre.domanda">C'è il vostro logo dentro i video?</summary>
+      <div class="dentro"><p data-testo="domande.tre.risposta">No. I video sono vostri e basta.</p></div>
+    </details>
+    <details class="piu">
+      <summary data-testo="domande.quattro.domanda">E se lavoriamo già con un altro video maker?</summary>
+      <div class="dentro"><p data-testo="domande.quattro.risposta">Non cambia niente: i reel restano vostri lo stesso.</p></div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p data-testo="piede.studio">Lucas Wedding Video — Lucas Cavalcanti Raineri &amp; Samuele Murialdo</p>
+    <a class="alt" href="index.html" data-testo="piede.link">La pagina per le aziende</a>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

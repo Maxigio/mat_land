@@ -59,6 +59,40 @@ if (hero && barra) {
 const TESTI = {};
 const t = (chiave, riserva) => TESTI[chiave] || riserva;
 
+// Poche marcature, quelle che servono a chi scrive: corsivo, grassetto, link,
+// e l'a capo. Tutto il resto viene neutralizzato prima, cosi' il file non puo'
+// introdurre marcatura di nascosto.
+const scrivi = (testo) =>
+  testo
+    .replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\[(.+?)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\n/g, '<br>');
+
+
+// Le minuscole che in italiano restano tali: "Villa della Regina", non
+// "Villa Della Regina".
+const MINUSCOLE = new Set(['di', 'de', 'del', 'dello', 'della', 'dei', 'degli', 'delle', 'da', 'dal', 'dalla', 'e', 'il', 'lo', 'la', 'i', 'gli', 'le', 'a', 'al', 'alla', 'ai', 'in', 'su', 'sul', 'sulla', 'con', 'per', 'd']);
+
+// Un indirizzo di Matrimonio.com porta gia' il nome della struttura nello
+// slug: /categoria/nome-della-struttura--e123456. Si legge qui, senza
+// chiedere niente a nessuno — il loro sito rifiuta le richieste da programma
+// e non manda gli header che servirebbero a leggerlo dal browser.
+function daMatrimonioCom(testo) {
+  const t = testo.trim();
+  if (!/^https?:\/\//i.test(t)) return null;
+  let u;
+  try { u = new URL(t); } catch { return null; }
+  if (!/(^|\.)matrimonio\.com$/i.test(u.hostname)) return null;
+  const slug = (u.pathname.split('/').filter(Boolean).pop() || '').split('--')[0];
+  if (!slug) return null;
+  const nome = slug.split('-').filter(Boolean)
+    .map((p, i) => (i && MINUSCOLE.has(p) ? p : p.charAt(0).toUpperCase() + p.slice(1)))
+    .join(' ');
+  return { nome, link: u.href };
+}
+
 const wiz = document.getElementById('wiz');
 if (wiz) {
   const NUMERO = '393520727252';
@@ -157,28 +191,6 @@ if (wiz) {
   campoData.addEventListener('input', aggiorna);
 
   // --- il posto ------------------------------------------------------------
-  // Le minuscole che in italiano restano tali: "Villa della Regina", non
-  // "Villa Della Regina".
-  const MINUSCOLE = new Set(['di', 'de', 'del', 'dello', 'della', 'dei', 'degli', 'delle', 'da', 'dal', 'dalla', 'e', 'il', 'lo', 'la', 'i', 'gli', 'le', 'a', 'al', 'alla', 'ai', 'in', 'su', 'sul', 'sulla', 'con', 'per', 'd']);
-
-  // Un indirizzo di Matrimonio.com porta gia' il nome della struttura nello
-  // slug: /categoria/nome-della-struttura--e123456. Si legge qui, senza
-  // chiedere niente a nessuno — il loro sito rifiuta le richieste da programma
-  // e non manda gli header che servirebbero a leggerlo dal browser.
-  function daMatrimonioCom(testo) {
-    const t = testo.trim();
-    if (!/^https?:\/\//i.test(t)) return null;
-    let u;
-    try { u = new URL(t); } catch { return null; }
-    if (!/(^|\.)matrimonio\.com$/i.test(u.hostname)) return null;
-    const slug = (u.pathname.split('/').filter(Boolean).pop() || '').split('--')[0];
-    if (!slug) return null;
-    const nome = slug.split('-').filter(Boolean)
-      .map((p, i) => (i && MINUSCOLE.has(p) ? p : p.charAt(0).toUpperCase() + p.slice(1)))
-      .join(' ');
-    return { nome, link: u.href };
-  }
-
   function svuotaLuogo() {
     campoLuogo.value = '';
     schedaLink = '';
@@ -329,17 +341,6 @@ if (wiz) {
 //    resta li' se il file manca, se e' rotto o se la pagina e' stata aperta col
 //    doppio clic (da file:// il browser vieta la lettura).
 if (document.querySelector('[data-testo]')) {
-  // Poche marcature, quelle che servono a chi scrive: corsivo, grassetto, link,
-  // e l'a capo. Tutto il resto viene neutralizzato prima, cosi' il file non puo'
-  // introdurre marcatura di nascosto.
-  const scrivi = (testo) =>
-    testo
-      .replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      .replace(/\[(.+?)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
-      .replace(/\n/g, '<br>');
-
   // Il file e' un elenco di "## chiave" seguite dal testo. Tutto quello che sta
   // prima della prima chiave e' spiegazione per chi scrive e viene ignorato.
   const leggi = (md) => {
@@ -360,23 +361,76 @@ if (document.querySelector('[data-testo]')) {
     return mappa;
   };
 
-  fetch('testi.md')
-    .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
-    .then((md) => {
-      const mappa = leggi(md);
-      Object.assign(TESTI, mappa);
-      document.querySelectorAll('[data-testo]').forEach((el) => {
-        const valore = mappa[el.dataset.testo];
-        if (valore == null) return;
-        const attributo = el.dataset.testoAttr;
-        if (attributo) el.setAttribute(attributo, valore);
-        else el.innerHTML = scrivi(valore);
-      });
-      document.dispatchEvent(new CustomEvent('testi-pronti'));
-    })
-    .catch(() => {
-      /* Restano i testi di riserva dell'HTML: la pagina funziona lo stesso. */
+  // Ogni pagina dichiara il proprio file nel <body data-testi="...">.
+  const fonte = document.body.dataset.testi || 'testi.md';
+  let ultimo = '';
+
+  function applica(md) {
+    if (md === ultimo) return; // niente e' cambiato: non si ridisegna
+    ultimo = md;
+    const mappa = leggi(md);
+    Object.assign(TESTI, mappa);
+    document.querySelectorAll('[data-testo]').forEach((el) => {
+      const valore = mappa[el.dataset.testo];
+      if (valore == null) return;
+      const attributo = el.dataset.testoAttr;
+      if (attributo) el.setAttribute(attributo, valore);
+      else el.innerHTML = scrivi(valore);
     });
+    document.dispatchEvent(new CustomEvent('testi-pronti'));
+  }
+
+  // cache: 'no-store' e' obbligatorio. Senza, il browser tiene la sua copia del
+  // file e chi scrive salva, ricarica, e vede ancora il testo di prima.
+  const prendi = () =>
+    fetch(fonte, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
+      .then(applica)
+      .catch(() => {
+        /* Restano i testi di riserva dell'HTML: la pagina funziona lo stesso. */
+      });
+
+  prendi();
+
+  // In locale il file si ricontrolla da solo ogni secondo e mezzo: si salva il
+  // .md e la pagina cambia sotto gli occhi, senza ricaricarla. In rete non parte
+  // nemmeno una volta — sarebbe traffico buttato su un file che cambia quando
+  // cambia il sito.
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    setInterval(prendi, 1500);
+    // Chrome strozza i timer nelle schede in secondo piano, e chi scrive i testi
+    // sta nell'editor, non qui: al ritorno sulla scheda si ricontrolla subito,
+    // senza aspettare il battito successivo.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) prendi(); });
+    window.addEventListener('focus', prendi);
+  }
+}
+
+// 7. La parola che gira nel marchio: Video, Foto, Design.
+//    L'elenco sta nei file dei testi, chiave testata.parole. Nessuno scale e
+//    nessun pulse, come da regola: cambia solo l'opacita'. Con il movimento
+//    ridotto la parola resta ferma sulla prima.
+const gira = document.querySelector('.wordmark .gira');
+if (gira) {
+  const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const parole = () =>
+    t('testata.parole', 'Video, Foto, Design').split(',').map((p) => p.trim()).filter(Boolean);
+  let quale = 0;
+  document.addEventListener('testi-pronti', () => {
+    quale = 0;
+    gira.textContent = parole()[0] || gira.textContent;
+  });
+  setInterval(() => {
+    if (ridotto.matches) return;
+    const elenco = parole();
+    if (elenco.length < 2) return;
+    quale = (quale + 1) % elenco.length;
+    gira.style.opacity = '0';
+    setTimeout(() => {
+      gira.textContent = elenco[quale];
+      gira.style.opacity = '1';
+    }, 380);
+  }, 2400);
 }
 
 // 6. Le domande e risposte, dentro la pagina invece che sotto.
@@ -402,4 +456,121 @@ if (qaApri && qaSezione && typeof HTMLDialogElement === 'function') {
   // Clic fuori dal contenuto: il bersaglio e' il riquadro stesso, non cio' che
   // contiene. Il tasto Esc lo chiude gia' da solo.
   riquadro.addEventListener('click', (e) => { if (e.target === riquadro) riquadro.close(); });
+}
+
+// 8. Il percorso per i fornitori (solo reel.html).
+//    Chi siete, che materiale avete, come mandarcelo. Non c'e' un bottone finale
+//    e non c'e' nessun link a WhatsApp: la campagna gira gia' di la', e chi
+//    arriva qui ha la chat aperta. L'ultimo passo dice cosa fare, e basta.
+const reel = document.getElementById('reel');
+if (reel) {
+  const passi = [...reel.querySelectorAll('.passo-wiz')];
+  const tacche = [...reel.querySelectorAll('.tacche button')];
+  const mestiere = document.getElementById('mestiere');
+  const catalogo = document.getElementById('catalogo');
+  const chiScelto = document.getElementById('chi-scelto');
+  const ritorni = document.getElementById('ritorni');
+  const notaLista = document.getElementById('nota-lista');
+  const avanti = document.getElementById('avanti');
+  const indietro = document.getElementById('indietro');
+
+  let corrente = 0;
+
+  // --- l'elenco dei mestieri --------------------------------------------------
+  // Il campo e' un input normale con una tendina attaccata: si scrive quello che
+  // si vuole, oppure si sceglie. Le voci stanno nei testi, una per riga, perche'
+  // il catalogo di Matrimonio.com cambia e non deve cambiare il codice.
+  function riempiCatalogo() {
+    const voci = t('catalogo', '').split('\n').map((v) => v.trim()).filter(Boolean);
+    catalogo.replaceChildren();
+    for (const v of voci) {
+      const o = document.createElement('option');
+      o.value = v;
+      catalogo.append(o);
+    }
+  }
+
+  // --- percorso ---------------------------------------------------------------
+  function mostra(n) {
+    corrente = Math.max(0, Math.min(passi.length - 1, n));
+    passi.forEach((p, i) => (p.hidden = i !== corrente));
+    tacche.forEach((x, i) => {
+      x.classList.toggle('fatta', i <= corrente);
+      if (i === corrente) x.setAttribute('aria-current', 'step');
+      else x.removeAttribute('aria-current');
+    });
+    indietro.hidden = corrente === 0;
+    // All'ultimo passo non c'e' niente da premere: il passo stesso e' la risposta.
+    avanti.hidden = corrente === passi.length - 1;
+    avanti.textContent = t('nav.avanti', 'Avanti');
+  }
+  avanti.addEventListener('click', () => mostra(corrente + 1));
+  indietro.addEventListener('click', () => mostra(corrente - 1));
+  tacche.forEach((x) => x.addEventListener('click', () => mostra(+x.dataset.vai)));
+
+  // --- scelte -----------------------------------------------------------------
+  // Il materiale e' a scelta multipla: si puo' avere piu' di una cosa nel telefono.
+  reel.addEventListener('click', (e) => {
+    const b = e.target.closest('.scelta');
+    if (!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+    aggiorna();
+  });
+  mestiere.addEventListener('input', aggiorna);
+
+  // --- il pannello ------------------------------------------------------------
+  function aggiorna() {
+    const chi = mestiere.value.trim();
+    chiScelto.textContent = chi || t('lista.senza-categoria', 'Dite di cosa vi occupate');
+
+    const scelti = [...reel.querySelectorAll('[data-ritorno][aria-pressed="true"]')];
+    ritorni.replaceChildren();
+    for (const s of scelti) {
+      const testo = t('ritorno.' + s.dataset.ritorno, '');
+      if (!testo) continue;
+      const li = document.createElement('li');
+      li.textContent = testo;
+      ritorni.append(li);
+    }
+    notaLista.innerHTML = scelti.length
+      ? scrivi(t('lista.nota', 'Tutto verticale e pronto da caricare, entro **48 ore**.'))
+      : '';
+  }
+
+  document.addEventListener('testi-pronti', () => { riempiCatalogo(); mostra(corrente); aggiorna(); });
+  riempiCatalogo();
+  mostra(0);
+  aggiorna();
+}
+
+// 9. Il confronto prima/dopo (solo reel.html).
+//    Due video sovrapposti, quello finito ritagliato dal cursore. Il blocco
+//    parte nascosto e si mostra solo se i due file esistono davvero: cosi' la
+//    pagina sta in piedi anche prima che siano stati girati.
+const confronto = document.getElementById('confronto');
+if (confronto) {
+  const prima = confronto.querySelector('.prima');
+  const dopo = confronto.querySelector('.dopo');
+  const cursore = confronto.querySelector('input[type="range"]');
+  let pronti = 0;
+
+  const taglia = () => confronto.style.setProperty('--taglio', cursore.value + '%');
+  cursore.addEventListener('input', taglia);
+  taglia();
+
+  [prima, dopo].forEach((v) => {
+    v.addEventListener('loadeddata', () => {
+      if (++pronti < 2) return;
+      confronto.hidden = false;
+      [prima, dopo].forEach((x) => x.play().catch(() => {}));
+    }, { once: true });
+    // Manca il file, o non e' un video: il blocco resta nascosto e basta.
+    v.addEventListener('error', () => { confronto.hidden = true; }, { once: true });
+  });
+
+  // I due video sono lo stesso spezzone e devono restare allineati: alla lunga
+  // scivolano, e un confronto sfasato non confronta niente.
+  prima.addEventListener('timeupdate', () => {
+    if (Math.abs(dopo.currentTime - prima.currentTime) > 0.15) dopo.currentTime = prima.currentTime;
+  });
 }

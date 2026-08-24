@@ -7,11 +7,17 @@ nel piede, mai un rimando automatico.
 ```
 index.html            per le AZIENDE — video della struttura, listino riservato, provvigione
 sposi.html            per gli SPOSI — portfolio, servizi di bassa stagione, tempi di consegna
-moodboard.html        il percorso — tre domande, moodboard dal vivo, messaggio WhatsApp
-testi.md              TUTTI i testi di moodboard.html: si modifica qui, non nell'HTML
+moodboard.html        il percorso per le COPPIE — tre domande, moodboard dal vivo
+reel.html             il percorso per i FORNITORI — tre domande, lista di riprese dal vivo
+testi-aziende.md      TUTTI i testi di index.html     — si modifica qui, non nell'HTML
+testi-sposi.md        TUTTI i testi di sposi.html     — idem
+testi.md              TUTTI i testi di moodboard.html — idem
+testi-reel.md         TUTTI i testi di reel.html      — idem, liste di riprese comprese
 assets/site.css       foglio unico, condiviso dalle tre pagine
-assets/site.js        sei comportamenti: comparsa dei blocchi, play dei video, barra fissa
-                      mobile, percorso della moodboard, testi da testi.md, domande e risposte
+assets/site.js        sette comportamenti: comparsa dei blocchi, play dei video, barra fissa
+                      mobile, percorso della moodboard, testi dai file .md, domande e
+                      risposte, parola girevole nel marchio
+serve.py              anteprima locale senza cache — si usa questo, non http.server
 assets/img/           10 foto WebP (pNN-800 in griglia, pNN-1600 in apertura) + band-dark
 assets/video/         hero-loop (webm+mp4, muto), showreel.mp4, alice-e-igor.mp4, poster-*.webp
 ```
@@ -21,7 +27,11 @@ assets/video/         hero-loop (webm+mp4, muto), showreel.mp4, alice-e-igor.mp4
 Sono vincoli del proprietario, non gusti: chi tocca il CSS li rispetti.
 
 - **Nessuna animazione `scale` o `pulse`**, in nessuna forma, nemmeno su hover. Dove serviva un
-  segnale al passaggio del mouse si cambia sfondo o colore, mai la dimensione.
+  segnale al passaggio del mouse si cambia sfondo o colore, mai la dimensione. La parola
+  girevole del marchio (`.gira`) segue la stessa regola: cambia solo l'opacità, e con il
+  movimento ridotto resta ferma sulla prima parola. L'elenco sta nei file dei testi, chiave
+  `testata.parole`; il nome accessibile del collegamento è fisso nell'`aria-label`, così chi
+  usa un lettore di schermo non si sente cambiare il marchio sotto le dita.
 - **Da 320px a 4K** senza scroll orizzontale. Le griglie usano tutte
   `minmax(min(100%, Xrem), 1fr)`: senza il `min()` la colonna pretende `Xrem` anche quando lo
   schermo è più stretto, e sfonda.
@@ -39,6 +49,17 @@ Sono vincoli del proprietario, non gusti: chi tocca il CSS li rispetti.
 - I numeri (contatori, date, prezzi) usano il **sans con cifre tabulari**, mai il serif del
   corpo: quel serif ha cifre da testo, con le code sotto la riga, e in un contatore sembrano un
   errore di battitura.
+- **Le fasce** (`.fascia`, dentro `section.lavoro`) non raccontano i nostri passaggi interni ma
+  le consegne: quando, cosa, una riga. Quattro momenti per pagina, ognuno a tutta larghezza con
+  il suo fondo, così scorrendo si attraversano invece di leggerli in elenco. Il tempo è scritto
+  grosso a sinistra perché è la cosa che si ricorda. **La fascia delle 72 ore è l'unica scura**:
+  è lì che sta l'argomento, e il fondo è `--terra-deep` e non la terracotta piena perché su
+  avorio quella non regge il contrasto di un testo piccolo (misurati 6,5 sul titolo e 5,3 sul
+  corpo). Il filetto in fondo alla sezione serve perché l'ultima fascia è chiara come la sezione
+  che la segue.
+- **Le 72 ore sono la consegna del film completo, compresa per tutti** — non un'anteprima, e non
+  un extra a pagamento. Non esistono più i 90 giorni: se qualcuno rimette in pagina un tempo di
+  consegna più lungo, sta contraddicendo l'argomento principale del sito.
 
 ## Cose da sapere prima di modificare
 
@@ -46,11 +67,33 @@ Sono vincoli del proprietario, non gusti: chi tocca il CSS li rispetti.
   pagine** (una dice "ci sposiamo", l'altra "rappresento un'attività"). Cambiare il numero =
   cercare `wa.me/393520727252` e `tel:+393520727252` in entrambi i file.
 - **Font**: Cormorant Garamond + Jost da Google Fonts.
+- **La fotografia dietro alle due pagine-strumento** sta al 12% di opacità: si sente che c'è e
+  non tocca il contrasto del testo. La sceglie una classe sul `.wiz` — `.sfondo-colori` per la
+  moodboard, `.sfondo-riprese` per i reel — e il percorso dell'immagine è relativo al foglio di
+  stile, quindi `img/pNN-1600.webp` e non `assets/img/...`.
 - **Palette**: avorio `#FAF6F0`, bruno `#2C2420`, terracotta `#9C6B4A` — variabili in `:root`.
   Il verde notte `#1F2B21` è il fondo della **sola** apertura di `moodboard.html`: il bruno
   `--dark` resta a chiusura e barra fissa delle altre due pagine.
-- **Recensioni**: testi reali dal profilo matrimonio.com (`e303017`). Il badge nel blocco
-  recensioni è l'embed ufficiale, ed è l'unica risorsa esterna oltre ai font.
+- **Chi siamo, la versione vera**: Lucas e Samuele fanno le stesse cose nello stesso modo e si
+  alternano su tutto — non c'è il pezzo che sa fare solo uno. Il progetto è sulla partita IVA di
+  Lucas, con Samuele in collaborazione: per un'azienda è un interlocutore solo anche in fattura,
+  ed è per questo che sta scritto in pagina. Non riscrivere «Lucas dietro la macchina, Samuele
+  al montaggio»: è falso.
+- **Recensioni**: nella sezione c'è **solo il widget ufficiale** di matrimonio.com. Le
+  citazioni scritte a mano, le stelline e la riga «5,0 su 5» sono state tolte: il widget porta
+  le stesse recensioni, aggiornate da solo.
+- **Il widget delle recensioni è la seconda risorsa esterna dopo i font, ed è la prima che
+  esegue codice.** Carica `cdn1.matrimonio.com/js/wp-widget.js`, che a sua volta tira giù un
+  foglio di stile da `matrimonio.com` e disegna il blocco da solo: tipografia, colori e
+  impaginazione sono loro, non nostri. La chiamata `wpShowReviews(303017, "white")` sta in
+  fondo alla pagina, dopo il contenuto, per non bloccare il disegno; il blocco
+  `#wp-widget-preview` scritto a mano è il contenuto di riserva e resta visibile se il widget
+  non arriva. Verificato: si ridimensiona da solo da 266px a 2223px di larghezza e non sfonda
+  a nessuna misura.
+  **Questa scelta scavalca la riga «nessun tracking» qui sotto** ed è stata presa
+  esplicitamente dal proprietario: uno script di terze parti può leggere e scrivere cookie e
+  vedere chi visita la pagina. Se un giorno lo si toglie, tornano il badge statico e la regola
+  originale.
 - **Nessun tracking, nessun form**: chi arriva qui è gente con cui si sta già parlando. Se un
   giorno servisse un modulo, va rifatta la scelta, non aggiunto di nascosto.
 - **La scelta è stata rifatta una volta, per `moodboard.html`**, e il vincolo regge lo stesso:
@@ -116,10 +159,29 @@ incomprensione che costa davvero.
   WhatsApp funziona col testo predefinito. Per questo il percorso non usa `.reveal`, che parte
   invisibile.
 
-## I testi stanno in testi.md
+## I testi stanno nei file .md
 
-I testi di `moodboard.html` **non si modificano nell'HTML**: si modificano in `testi.md`, si
-salva, si ricarica la pagina. Chi scrive non tocca il codice.
+I testi delle tre pagine **non si modificano nell'HTML**: si modificano nel file di testo
+corrispondente, si salva, si ricarica la pagina. Chi scrive non tocca il codice.
+
+| Pagina | File dei testi | Chiavi |
+|---|---|---|
+| `index.html` | `testi-aziende.md` | 80 |
+| `sposi.html` | `testi-sposi.md` | 88 |
+| `moodboard.html` | `testi.md` | 41 |
+| `reel.html` | `testi-reel.md` | 45 |
+
+Ogni pagina dichiara il proprio file nel `<body data-testi="...">`: è l'unico posto da toccare
+se un file viene rinominato.
+
+**In locale la pagina si aggiorna da sola**: il file si ricontrolla ogni secondo e mezzo, e
+anche ogni volta che si torna sulla scheda del browser — che è il momento vero, perché chi
+scrive sta nell'editor e Chrome strozza i timer nelle schede in secondo piano. Si salva il
+`.md`, si passa al browser, il testo è già cambiato. In rete il controllo periodico non parte
+nemmeno una volta: sarebbe traffico buttato su un file che cambia quando cambia il sito.
+
+La richiesta del file usa `cache: 'no-store'`. Senza, il browser tiene la sua copia e chi
+scrive salva, ricarica e vede ancora il testo di prima.
 
 - Il file è un elenco di `## chiave` seguite dal testo. **Le chiavi non si toccano**: sono
   l'aggancio con gli attributi `data-testo` nell'HTML.
@@ -138,11 +200,52 @@ salva, si ricarica la pagina. Chi scrive non tocca il codice.
 - I nomi dei luoghi sono etichette e basta: lo script legge il testo del riquadro, non un
   attributo a parte, così cambiarli in `testi.md` non lascia indietro un valore vecchio.
 
+## reel.html — il regalo per i fornitori
+
+Simmetrico a `moodboard.html`: là le coppie, qui chi lavora nel wedding.
+
+**La promessa: girano loro col telefono, finiamo noi entro 48 ore.** È quello che rende la
+cosa sostenibile — le riprese non scalano, la rifinitura sì — e la trasforma da regalo una
+tantum in rapporto ricorrente: i reel sono ogni mese, il video della struttura era una volta
+sola.
+
+- **Tre passi**: chi siete, che materiale avete, come mandarcelo. A fianco si compone **cosa
+  torna indietro**, che dipende dal *tipo di materiale* e non dal mestiere — un'intervista si
+  monta allo stesso modo per un fiorista e per un celebrante, e fingere il contrario voleva dire
+  presumere di sapere il mestiere altrui.
+- **Il mestiere si scrive o si sceglie**: il campo è un `input` normale con un `<datalist>`
+  attaccato, cioè testo libero più tendina. Le voci del catalogo di Matrimonio.com stanno in
+  `testi-reel.md` sotto `catalogo`, **una per riga**: il portale cambia le sue categorie e non
+  deve cambiare il codice. Nessuna lista di riquadri, perché nessuna lista di riquadri sta
+  dietro a trentadue categorie.
+- **L'ultimo passo non ha un bottone**, ed è voluto: la campagna gira su WhatsApp, chi arriva
+  qui ha già la chat aperta, e rimandarcelo con un link `wa.me` è girare a vuoto. Il terzo passo
+  dice cosa fare — rispondere al messaggio, allegare **come documento** — e finisce lì.
+- **Il confronto prima/dopo** (`#confronto`) sono due video sovrapposti, quello finito
+  ritagliato da un `input type="range"` vero — si prende col dito, si muove con le frecce, lo
+  trova il tab. Vuole due file: **`assets/video/reel-prima.mp4`** e **`reel-dopo.mp4`**, lo
+  stesso spezzone verticale grezzo e finito. Finché non ci sono **il blocco resta nascosto da
+  solo**: la pagina sta in piedi lo stesso.
+- **Il fondo è bruno e non verde** come la moodboard: due pubblici diversi non devono trovarsi
+  in due pagine identiche.
+- **Del software di montaggio non si parla in pagina**, ed è voluto. Al fiorista non interessa
+  come, gli interessa quando; e raccontarlo regala l'unica cosa che non possono copiare.
+- **Niente logo dentro i loro video.** Il legame è che scrivono ogni mese, non un marchio in un
+  angolo.
+- **Il numero di attività seguite** (`contingente`) è scritto a mano con la data accanto, non è
+  un contatore che scende: va aggiornato quando cambia, e se non si aggiorna si vede.
+
 ## Anteprima locale
 
 ```bash
-python3 -m http.server 4173
+python3 serve.py
 ```
+
+**Non usare `python3 -m http.server`.** Quello non manda nessuna intestazione di cache e
+Chrome allora decide da solo: tiene `site.css` e `site.js` per un pezzo e continua a servire la
+copia vecchia. Si salva, si ricarica, non cambia niente, e si passa mezz'ora a cercare
+l'errore nel codice. `serve.py` è lo stesso server con `Cache-Control: no-store` su ogni
+risposta. In rete non c'entra: Netlify serve il sito con le sue intestazioni.
 
 Poi `http://localhost:4173/` per le aziende, `/sposi.html` per gli sposi e `/moodboard.html`
 per il configuratore.
